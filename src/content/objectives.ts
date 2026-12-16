@@ -5,7 +5,7 @@ export const objectives: Objective[] = [
     id: 'stage-rssi',
     title: 'Stage RSSI',
     detail:
-      "175 heures au service RSSI de la Communauté d'Agglomération Hérault Méditerranée.",
+      "Du 31 mai au 2 juillet 2027, soit 5 semaines et 175 heures, aux côtés de la RSSI de la Communauté d'Agglomération Hérault Méditerranée. Missions : automatiser un script de mise à jour des vulnérabilités, puis installer et configurer l'outil CISO Assistant.",
     status: 'upcoming',
     statusLabel: 'À venir',
   },
