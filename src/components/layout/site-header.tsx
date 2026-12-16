@@ -20,9 +20,30 @@ export function SiteHeader() {
     ? 'Fermer le menu de navigation'
     : 'Ouvrir le menu de navigation';
 
+  const menuButtonRef = React.useRef<HTMLButtonElement>(null);
+
   function closeMenu() {
     setIsMenuOpen(false);
   }
+
+  React.useEffect(() => {
+    if (!isMenuOpen) {
+      return;
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isMenuOpen]);
 
   function toggleMenu() {
     setIsMenuOpen(!isMenuOpen);
@@ -65,6 +86,7 @@ export function SiteHeader() {
               <a href='#contact'>Me contacter</a>
             </Button.Root>
             <Button.Root
+              ref={menuButtonRef}
               type='button'
               variant='neutral'
               mode='ghost'
