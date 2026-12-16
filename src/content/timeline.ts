@@ -8,7 +8,7 @@ export const educationEntries: TimelineEntry[] = [
     organization: 'Ynov Campus Montpellier',
     details: [
       'Première année terminée en 2026.',
-      'Deuxième année commencée en octobre 2026.',
+      'Deuxième année commencée en septembre 2026.',
       'Réseau, systèmes Linux et Windows Server, Active Directory, programmation et bases de données.',
     ],
   },
