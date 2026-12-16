@@ -1,6 +1,10 @@
 import { PageSection } from '@/components/layout/page-section';
+import { FeaturedProjectCard } from '@/components/sections/featured-project-card';
 import { ProjectCard } from '@/components/sections/project-card';
 import { projects } from '@/content/projects';
+
+const featuredProjects = projects.filter((project) => project.isFeatured);
+const otherProjects = projects.filter((project) => !project.isFeatured);
 
 export function ProjectsSection() {
   return (
@@ -11,24 +15,23 @@ export function ProjectsSection() {
       title="Ce que j'ai construit"
       description="Projets réalisés en cours ou en groupe, publiés sur mon GitHub."
     >
+      <div className='flex flex-col gap-16 sm:gap-20'>
+        {featuredProjects.map((project, index) => (
+          <FeaturedProjectCard
+            key={project.id}
+            project={project}
+            isReversed={index % 2 === 1}
+          />
+        ))}
+      </div>
+
+      <h3 className='mb-4 mt-20 text-label-lg text-text-strong-950'>
+        Autres projets
+      </h3>
       <div className='grid gap-4 md:grid-cols-2'>
-        {projects.map((project, index) => {
-          const isLastProject = index === projects.length - 1;
-          const hasOddCount = projects.length % 2 === 1;
-          let cardClassName = '';
-
-          if (isLastProject && hasOddCount) {
-            cardClassName = 'md:col-span-2';
-          }
-
-          return (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              className={cardClassName}
-            />
-          );
-        })}
+        {otherProjects.map((project) => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
       </div>
     </PageSection>
   );

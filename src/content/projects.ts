@@ -7,6 +7,23 @@ export const projects: Project[] = [
     description:
       "Projet de SQL avancé réalisé à quatre dans le cadre du module PostgreSQL. La base modélise un SOC : des équipements surveillés dont les adresses IP sont stockées en type INET, des règles de détection, des alertes horodatées et des incidents assignés à des analystes organisés en hiérarchie. J'ai créé les tables des équipements et des règles de détection, puis écrit des requêtes de fenêtrage (cumul, LAG, ROWS BETWEEN) et d'analyse (FILTER, ROLLUP). Le dépôt contient le schéma de 5 tables, un jeu de données de 240 alertes et un journal de bord.",
     technologies: ['PostgreSQL', 'SQL'],
+    isFeatured: true,
+    codeSnippet: `SELECT
+    CASE
+        WHEN GROUPING(e.zone_reseau) = 1 THEN 'TOTAL GENERAL'
+        ELSE e.zone_reseau
+    END AS zone_reseau,
+    CASE
+        WHEN GROUPING(a.severite) = 1 AND GROUPING(e.zone_reseau) = 0 THEN 'Sous-total zone'
+        WHEN GROUPING(a.severite) = 1 AND GROUPING(e.zone_reseau) = 1 THEN 'Toutes severites'
+        ELSE a.severite
+    END AS severite,
+    COUNT(*) AS nb_alertes,
+    ROUND(AVG(a.score_confiance), 1) AS score_moyen
+FROM alertes a
+JOIN equipements e ON a.equipement_id = e.equipement_id
+GROUP BY ROLLUP(e.zone_reseau, a.severite)
+ORDER BY e.zone_reseau NULLS LAST, a.severite NULLS LAST;`,
     repositoryUrl:
       'https://github.com/clement444/projet-sql-pauline_thomas_clement_damien',
   },
@@ -24,6 +41,13 @@ export const projects: Project[] = [
     description:
       "Forum web écrit en Go avec SQLite. Mots de passe hashés avec bcrypt, sessions stockées en base avec expiration à 24 heures et cookie HttpOnly, requêtes SQL paramétrées et templates html/template qui échappent le HTML. Posts avec catégories et image, commentaires, likes et dislikes, filtrage des posts et pages d'erreur 403, 404 et 500. Le projet se lance en local ou dans un conteneur Docker.",
     technologies: ['Go', 'SQLite', 'HTML', 'CSS', 'Docker'],
+    isFeatured: true,
+    image: {
+      src: '/projets/forum-go.png',
+      alt: "Page d'un post du forum avec son auteur, sa catégorie, les votes et deux commentaires",
+      width: 1280,
+      height: 720,
+    },
     repositoryUrl: 'https://github.com/clement444/Projet---ProjJS.2---Forum',
   },
   {
@@ -32,6 +56,13 @@ export const projects: Project[] = [
     description:
       "Jeu de UNO multijoueur réalisé à quatre, communiquant en WebSocket. Création de compte et connexion avec mot de passe hashé et jeton JWT valable 24 heures, lobby avec recherche de salons, salle d'attente jusqu'à quatre joueurs, règles classiques dont le UNO et le Contre-UNO, et joueurs automatiques. J'ai écrit l'écran de jeu et relié l'interface à la logique serveur (jouer, piocher, UNO, bots). Le serveur tourne avec Bun.",
     technologies: ['JavaScript', 'HTML', 'CSS', 'Bun'],
+    isFeatured: true,
+    image: {
+      src: '/projets/uno-web.png',
+      alt: "Lobby du jeu UNO avec la création d'un salon et la liste des salons disponibles",
+      width: 1280,
+      height: 720,
+    },
     repositoryUrl: 'https://github.com/clement444/Projet-Uno-Web',
   },
   {
