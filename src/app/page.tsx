@@ -14,8 +14,14 @@ import { TimelineSection } from '@/components/sections/timeline-section';
 export default function HomePage() {
   return (
     <div className='flex min-h-screen flex-col'>
+      <a
+        href='#contenu'
+        className='sr-only rounded-full bg-bg-strong-950 px-4 py-2 text-label-sm text-static-white focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50'
+      >
+        Aller au contenu
+      </a>
       <SiteHeader />
-      <main>
+      <main id='contenu'>
         <HeroSection />
         <StatisticsSection />
         <AboutSection />
