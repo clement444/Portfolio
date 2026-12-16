@@ -6,6 +6,8 @@ import { readSmtpConfiguration, sendContactMessage } from '@/lib/mailer';
 import { isRateLimited } from '@/lib/rate-limit';
 import type { ContactApiResponse } from '@/types/contact';
 
+const MAX_BODY_LENGTH = 10000;
+
 const SUCCESS_MESSAGE = 'Message envoyé. Merci, je vous répondrai bientôt.';
 
 const GENERIC_ERROR_MESSAGE =
@@ -28,10 +30,22 @@ export async function POST(request: Request) {
     );
   }
 
+  const contentLength = Number(request.headers.get('content-length') ?? 0);
+
+  if (contentLength > MAX_BODY_LENGTH) {
+    return jsonResponse('Les données envoyées sont trop volumineuses.', 413);
+  }
+
   let rawBody: unknown;
 
   try {
-    rawBody = await request.json();
+    const bodyText = await request.text();
+
+    if (bodyText.length > MAX_BODY_LENGTH) {
+      return jsonResponse('Les données envoyées sont trop volumineuses.', 413);
+    }
+
+    rawBody = JSON.parse(bodyText);
   } catch {
     return jsonResponse('Les données envoyées sont invalides.', 400);
   }
