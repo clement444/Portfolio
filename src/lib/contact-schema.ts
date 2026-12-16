@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+z.config({ jitless: true });
+
 export const contactSchema = z.object({
   name: z
     .string()
