@@ -3,6 +3,7 @@ import type { NavigationLink } from '@/types/content';
 
 const baseNavigationLinks: NavigationLink[] = [
   { label: 'À propos', href: '#a-propos' },
+  { label: 'Sécurité privée', href: '#securite-privee' },
   { label: 'Compétences', href: '#competences' },
   { label: 'Projets', href: '#projets' },
   { label: 'Parcours', href: '#parcours' },

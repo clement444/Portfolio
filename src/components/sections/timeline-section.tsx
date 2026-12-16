@@ -11,7 +11,6 @@ export function TimelineSection() {
       eyebrow='Parcours'
       title='Formation et expérience'
       description='Mon cursus actuel en cybersécurité et mon expérience en sécurité privée.'
-      isTinted
     >
       <div className='grid gap-4 md:grid-cols-2'>
         <TimelineList

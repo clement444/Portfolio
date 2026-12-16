@@ -73,3 +73,9 @@ export interface Statistic {
   value: string;
   label: string;
 }
+
+export interface SecurityFact {
+  id: string;
+  label: string;
+  text: string;
+}

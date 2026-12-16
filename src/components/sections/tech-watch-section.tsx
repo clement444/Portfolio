@@ -13,7 +13,6 @@ export function TechWatchSection() {
       eyebrow='Veille'
       title='Veille technologique'
       description='Articles et ressources que je suis pour rester à jour en cybersécurité.'
-      isTinted
     >
       <ul className='grid gap-4 md:grid-cols-2'>
         {techWatchItems.map((item) => (
