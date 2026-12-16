@@ -20,9 +20,56 @@ export function SiteHeader() {
     ? 'Fermer le menu de navigation'
     : 'Ouvrir le menu de navigation';
 
+  const [activeHref, setActiveHref] = React.useState('');
+  const menuButtonRef = React.useRef<HTMLButtonElement>(null);
+
   function closeMenu() {
     setIsMenuOpen(false);
   }
+
+  React.useEffect(() => {
+    const sections = navigationLinks
+      .map((link) => document.querySelector(link.href))
+      .filter((section): section is Element => section !== null);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveHref(`#${entry.target.id}`);
+          }
+        }
+      },
+      { rootMargin: '-30% 0px -60% 0px' },
+    );
+
+    for (const section of sections) {
+      observer.observe(section);
+    }
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  React.useEffect(() => {
+    if (!isMenuOpen) {
+      return;
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isMenuOpen]);
 
   function toggleMenu() {
     setIsMenuOpen(!isMenuOpen);
@@ -45,7 +92,8 @@ export function SiteHeader() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className='block rounded-full px-3 py-1.5 text-label-sm text-text-sub-600 outline-none transition duration-200 ease-out hover:bg-bg-weak-50 hover:text-text-strong-950 focus-visible:bg-bg-weak-50 focus-visible:text-text-strong-950'
+                    aria-current={activeHref === link.href ? 'true' : undefined}
+                    className='block rounded-full px-3 py-1.5 text-label-sm text-text-sub-600 outline-none transition duration-200 ease-out hover:bg-bg-weak-50 hover:text-text-strong-950 focus-visible:bg-bg-weak-50 focus-visible:text-text-strong-950 aria-[current=true]:bg-bg-weak-50 aria-[current=true]:text-text-strong-950'
                   >
                     {link.label}
                   </a>
@@ -65,6 +113,7 @@ export function SiteHeader() {
               <a href='#contact'>Me contacter</a>
             </Button.Root>
             <Button.Root
+              ref={menuButtonRef}
               type='button'
               variant='neutral'
               mode='ghost'
@@ -92,7 +141,8 @@ export function SiteHeader() {
                   <a
                     href={link.href}
                     onClick={closeMenu}
-                    className='block rounded-xl px-3 py-2.5 text-label-sm text-text-sub-600 outline-none hover:bg-bg-weak-50 hover:text-text-strong-950 focus-visible:bg-bg-weak-50'
+                    aria-current={activeHref === link.href ? 'true' : undefined}
+                    className='block rounded-xl px-3 py-2.5 text-label-sm text-text-sub-600 outline-none hover:bg-bg-weak-50 hover:text-text-strong-950 focus-visible:bg-bg-weak-50 aria-[current=true]:bg-bg-weak-50 aria-[current=true]:text-text-strong-950'
                   >
                     {link.label}
                   </a>
