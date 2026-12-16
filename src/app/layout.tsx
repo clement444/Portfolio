@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 
+import { StructuredData } from '@/components/layout/structured-data';
 import { profile } from '@/content/profile';
 import { cn } from '@/utils/cn';
 
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
     description: siteDescription,
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: `${profile.fullName} - Étudiant en cybersécurité`,
     description: siteDescription,
   },
@@ -58,7 +59,10 @@ interface RootLayoutProps {
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang='fr' className={cn(inter.variable, 'antialiased')}>
-      <body className='bg-bg-white-0 text-text-strong-950'>{children}</body>
+      <body className='bg-bg-white-0 text-text-strong-950'>
+        <StructuredData />
+        {children}
+      </body>
     </html>
   );
 }
