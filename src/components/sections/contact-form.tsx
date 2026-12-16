@@ -32,6 +32,15 @@ const emptyFormValues: ContactFormValues = {
   website: '',
 };
 
+const fieldIds: Record<keyof FieldErrors, string> = {
+  name: 'contact-nom',
+  email: 'contact-email',
+  message: 'contact-message',
+  website: 'contact-site-web',
+};
+
+const fieldOrder: (keyof FieldErrors)[] = ['name', 'email', 'message'];
+
 const GENERIC_ERROR_MESSAGE =
   "Le message n'a pas pu être envoyé. Merci de réessayer plus tard.";
 
@@ -73,9 +82,16 @@ export function ContactForm() {
     const validation = contactSchema.safeParse(values);
 
     if (!validation.success) {
-      setFieldErrors(collectFieldErrors(validation.error.issues));
+      const errors = collectFieldErrors(validation.error.issues);
+      const firstInvalidField = fieldOrder.find((field) => errors[field]);
+
+      setFieldErrors(errors);
       setStatus('idle');
       setFeedback('');
+
+      if (firstInvalidField) {
+        document.getElementById(fieldIds[firstInvalidField])?.focus();
+      }
 
       return;
     }
@@ -129,7 +145,7 @@ export function ContactForm() {
               value={values.name}
               disabled={isLoading}
               aria-invalid={fieldErrors.name !== undefined}
-              aria-describedby='contact-nom-erreur'
+              aria-describedby={fieldErrors.name ? 'contact-nom-erreur' : undefined}
               onChange={(event) => updateField('name', event.target.value)}
             />
           </Input.Wrapper>
@@ -158,7 +174,7 @@ export function ContactForm() {
               value={values.email}
               disabled={isLoading}
               aria-invalid={fieldErrors.email !== undefined}
-              aria-describedby='contact-email-erreur'
+              aria-describedby={fieldErrors.email ? 'contact-email-erreur' : undefined}
               onChange={(event) => updateField('email', event.target.value)}
             />
           </Input.Wrapper>
@@ -186,7 +202,7 @@ export function ContactForm() {
           disabled={isLoading}
           hasError={fieldErrors.message !== undefined}
           aria-invalid={fieldErrors.message !== undefined}
-          aria-describedby='contact-message-erreur'
+          aria-describedby={fieldErrors.message ? 'contact-message-erreur' : undefined}
           onChange={(event) => updateField('message', event.target.value)}
         />
         {fieldErrors.message ? (
