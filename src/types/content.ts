@@ -54,12 +54,17 @@ export interface Certification {
   period?: string;
 }
 
-export interface TechWatchItem {
+export interface WatchFact {
   id: string;
+  label: string;
+  text: string;
+}
+
+export interface Watch {
   title: string;
-  source: string;
+  description: string;
   url: string;
-  summary: string;
+  facts: WatchFact[];
 }
 
 export interface AboutBlock {
