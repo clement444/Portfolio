@@ -26,7 +26,7 @@ export function HeroSection() {
           <h1 className='mt-6 text-title-h3 text-text-strong-950 sm:text-title-h2 lg:text-title-h1'>
             {profile.fullName}
           </h1>
-          <p className='mt-4 text-label-md text-primary-base sm:text-label-lg'>
+          <p className='mt-4 text-label-md text-primary-base dark:text-blue-400 sm:text-label-lg'>
             {profile.jobTitle}
           </p>
           <p className='mt-5 max-w-xl text-paragraph-md text-text-sub-600'>

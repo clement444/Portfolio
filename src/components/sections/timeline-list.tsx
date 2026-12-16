@@ -35,7 +35,7 @@ export function TimelineList({ title, icon, entries }: TimelineListProps) {
             <p className='mt-1 text-label-md text-text-strong-950'>
               {entry.title}
             </p>
-            <p className='mt-1 text-paragraph-sm text-primary-base'>
+            <p className='mt-1 text-paragraph-sm text-primary-base dark:text-blue-400'>
               {entry.organization}
             </p>
             <ul className='mt-3 flex flex-col gap-1.5'>

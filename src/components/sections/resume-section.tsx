@@ -14,11 +14,11 @@ export function ResumeSection() {
         <div className='max-w-xl'>
           <h2
             id='cv-titre'
-            className='text-title-h5 text-static-white sm:text-title-h4'
+            className='text-title-h5 text-text-white-0 sm:text-title-h4'
           >
             Mon CV en PDF
           </h2>
-          <p className='mt-3 text-paragraph-md text-static-white/70'>
+          <p className='mt-3 text-paragraph-md text-text-white-0/70'>
             Mon parcours, mes diplômes et mon expérience sur une page.
           </p>
         </div>

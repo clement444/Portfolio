@@ -17,7 +17,7 @@ export default function HomePage() {
     <div className='flex min-h-screen flex-col'>
       <a
         href='#contenu'
-        className='sr-only rounded-full bg-bg-strong-950 px-4 py-2 text-label-sm text-static-white focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50'
+        className='sr-only rounded-full bg-bg-strong-950 px-4 py-2 text-label-sm text-text-white-0 focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50'
       >
         Aller au contenu
       </a>

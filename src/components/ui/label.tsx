@@ -35,7 +35,7 @@ function LabelAsterisk({
   return (
     <span
       className={cn(
-        'text-primary-base',
+        'text-primary-base dark:text-blue-400',
         'group-aria-disabled:text-text-disabled-300',
         className,
       )}

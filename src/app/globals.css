@@ -643,6 +643,69 @@ body {
   padding: 0;
 }
 
+:root {
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-neutral-0: var(--color-gray-950);
+    --color-neutral-50: var(--color-gray-900);
+    --color-neutral-100: var(--color-gray-800);
+    --color-neutral-200: var(--color-gray-700);
+    --color-neutral-300: var(--color-gray-600);
+    --color-neutral-400: var(--color-gray-500);
+    --color-neutral-500: var(--color-gray-400);
+    --color-neutral-600: var(--color-gray-300);
+    --color-neutral-700: var(--color-gray-200);
+    --color-neutral-800: var(--color-gray-100);
+    --color-neutral-900: var(--color-gray-50);
+    --color-neutral-950: var(--color-gray-0);
+
+    --color-static-black: var(--color-gray-950);
+    --color-static-white: var(--color-gray-0);
+
+    --color-primary-light: var(--color-blue-900);
+    --color-primary-lighter: var(--color-blue-950);
+
+    --color-information-dark: var(--color-blue-200);
+    --color-information-light: var(--color-blue-900);
+    --color-information-lighter: var(--color-blue-950);
+
+    --color-warning-dark: var(--color-orange-200);
+    --color-warning-light: var(--color-orange-900);
+    --color-warning-lighter: var(--color-orange-950);
+
+    --color-error-dark: var(--color-red-200);
+    --color-error-light: var(--color-red-900);
+    --color-error-lighter: var(--color-red-950);
+
+    --color-success-dark: var(--color-green-200);
+    --color-success-light: var(--color-green-900);
+    --color-success-lighter: var(--color-green-950);
+
+    --color-away-dark: var(--color-yellow-200);
+    --color-away-light: var(--color-yellow-900);
+    --color-away-lighter: var(--color-yellow-950);
+
+    --color-feature-dark: var(--color-purple-200);
+    --color-feature-light: var(--color-purple-900);
+    --color-feature-lighter: var(--color-purple-950);
+
+    --color-verified-dark: var(--color-sky-200);
+    --color-verified-light: var(--color-sky-900);
+    --color-verified-lighter: var(--color-sky-950);
+
+    --color-highlighted-dark: var(--color-pink-200);
+    --color-highlighted-light: var(--color-pink-900);
+    --color-highlighted-lighter: var(--color-pink-950);
+
+    --color-stable-dark: var(--color-teal-200);
+    --color-stable-light: var(--color-teal-900);
+    --color-stable-lighter: var(--color-teal-950);
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }

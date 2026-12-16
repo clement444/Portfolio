@@ -33,8 +33,8 @@ export const linkButtonVariants = tv({
       },
       primary: {
         root: [
-          'text-primary-base',
-          'hover:text-primary-darker',
+          'text-primary-base dark:text-blue-400',
+          'hover:text-primary-darker dark:hover:text-blue-300',
         ],
       },
       error: {
