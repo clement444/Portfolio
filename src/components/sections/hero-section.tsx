@@ -1,7 +1,6 @@
 import { RiArrowRightLine, RiDownloadLine, RiMapPinLine } from '@remixicon/react';
 
 import { DotPattern } from '@/components/layout/dot-pattern';
-import { TerminalCard } from '@/components/sections/terminal-card';
 import * as Badge from '@/components/ui/badge';
 import * as Button from '@/components/ui/button';
 import { profile } from '@/content/profile';
@@ -11,8 +10,8 @@ export function HeroSection() {
     <section id='accueil' className='relative scroll-mt-4 overflow-hidden'>
       <DotPattern className='text-stroke-soft-200' />
 
-      <div className='relative mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-20 pt-16 sm:px-6 sm:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-28 lg:pt-28'>
-        <div>
+      <div className='relative mx-auto w-full max-w-6xl px-4 pb-20 pt-16 sm:px-6 sm:pt-20 lg:pb-28 lg:pt-28'>
+        <div className='max-w-3xl'>
           <div className='flex flex-wrap gap-2'>
             <Badge.Root variant='light' color='green' size='medium'>
               <Badge.Dot />
@@ -52,8 +51,6 @@ export function HeroSection() {
             </Button.Root>
           </div>
         </div>
-
-        <TerminalCard />
       </div>
     </section>
   );
