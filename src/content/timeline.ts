@@ -17,13 +17,14 @@ export const educationEntries: TimelineEntry[] = [
 export const experienceEntries: TimelineEntry[] = [
   {
     id: 'agent-securite',
-    period: '2021 - 2025',
+    period: '5 ans',
     title: 'Agent de sécurité privée',
     organization: 'Camping Méditerranée, SECURISUR, YZOPE Sécurité, RPS Sécurité',
     details: [
-      "Surveillance et sécurisation lors d'évènements.",
-      'Missions de gardiennage privé.',
-      'Rondes de prévention et de sécurité.',
+      "3 ans les week-ends, jours fériés et vacances scolaires, puis 2 ans en alternance (3 semaines par mois, plus les vacances scolaires et certains week-ends).",
+      "Chef d'équipe : formation au management d'une équipe pendant les stages du Bac Pro.",
+      "Gestion d'un évènement de A à Z pendant le BTS en alternance.",
+      "Surveillance et sécurisation lors d'évènements, gardiennage, rondes de prévention.",
       "Intervention en cas d'incident et application des consignes de sécurité.",
       'Surveillance nocturne et gestion des conflits en camping.',
     ],
