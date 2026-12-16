@@ -67,12 +67,6 @@ export interface Objective {
   statusLabel: string;
 }
 
-export interface TerminalBlock {
-  id: string;
-  command: string;
-  outputLines: string[];
-}
-
 export interface Statistic {
   id: string;
   value: string;
