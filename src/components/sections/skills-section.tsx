@@ -9,7 +9,6 @@ export function SkillsSection() {
       eyebrow='Compétences'
       title="Ce que je sais faire aujourd'hui"
       description="Les compétences travaillées pendant la première année et le début de la deuxième année de Bachelor."
-      isTinted
     >
       <div className='grid gap-4 md:grid-cols-3'>
         {skillCategories.map((category) => (

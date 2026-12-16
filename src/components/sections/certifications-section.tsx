@@ -8,6 +8,7 @@ export function CertificationsSection() {
   return (
     <PageSection
       id='certifications'
+      isTinted
       eyebrow='Certifications'
       title='Certifications et formations'
       description="Les certifications, les diplômes et les formations complémentaires que j'ai passés dans la sécurité, avant mon entrée à Ynov Campus."

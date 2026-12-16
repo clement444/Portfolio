@@ -6,6 +6,7 @@ export function ProjectsSection() {
   return (
     <PageSection
       id='projets'
+      isTinted
       eyebrow='Projets'
       title="Ce que j'ai construit"
       description="Projets réalisés en cours ou en groupe, publiés sur mon GitHub."
