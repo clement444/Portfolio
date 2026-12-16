@@ -21,12 +21,22 @@ export interface SkillCategory {
   skills: string[];
 }
 
+export interface ProjectImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface Project {
   id: string;
   title: string;
   description: string;
   technologies: string[];
   repositoryUrl: string;
+  isFeatured?: boolean;
+  image?: ProjectImage;
+  codeSnippet?: string;
 }
 
 export interface TimelineEntry {
