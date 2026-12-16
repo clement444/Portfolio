@@ -1,39 +1,42 @@
+import { RiExternalLinkLine } from '@remixicon/react';
+
 import { PageSection } from '@/components/layout/page-section';
-import * as LinkButton from '@/components/ui/link-button';
-import { techWatchItems } from '@/content/tech-watch';
+import * as Button from '@/components/ui/button';
+import { watch } from '@/content/watch';
 
 export function TechWatchSection() {
-  if (techWatchItems.length === 0) {
-    return null;
-  }
-
   return (
     <PageSection
       id='veille'
       eyebrow='Veille'
-      title='Veille technologique'
-      description='Articles et ressources que je suis pour rester à jour en cybersécurité.'
+      title={watch.title}
+      description={watch.description}
     >
-      <ul className='grid gap-4 md:grid-cols-2'>
-        {techWatchItems.map((item) => (
-          <li
-            key={item.id}
-            className='rounded-2xl bg-bg-white-0 p-6 shadow-regular-xs ring-1 ring-inset ring-stroke-soft-200'
-          >
-            <h3 className='text-label-md text-text-strong-950'>{item.title}</h3>
-            <p className='mt-2 text-paragraph-sm text-text-sub-600'>
-              {item.summary}
-            </p>
-            <div className='mt-4'>
-              <LinkButton.Root asChild variant='primary' size='medium'>
-                <a href={item.url} target='_blank' rel='noreferrer noopener'>
-                  {item.source}
-                </a>
-              </LinkButton.Root>
+      <div className='mx-auto max-w-3xl rounded-2xl bg-bg-white-0 p-6 shadow-regular-xs ring-1 ring-inset ring-stroke-soft-200 sm:p-8'>
+        <dl className='divide-y divide-stroke-soft-200'>
+          {watch.facts.map((fact) => (
+            <div
+              key={fact.id}
+              className='grid gap-1 py-4 first:pt-0 sm:grid-cols-[9rem_1fr] sm:gap-6'
+            >
+              <dt className='text-label-md text-text-strong-950'>
+                {fact.label}
+              </dt>
+              <dd className='text-paragraph-md text-text-sub-600'>
+                {fact.text}
+              </dd>
             </div>
-          </li>
-        ))}
-      </ul>
+          ))}
+        </dl>
+        <div className='mt-6'>
+          <Button.Root asChild variant='primary' mode='filled' size='medium'>
+            <a href={watch.url} target='_blank' rel='noreferrer noopener'>
+              Ouvrir la veille
+              <Button.Icon as={RiExternalLinkLine} />
+            </a>
+          </Button.Root>
+        </div>
+      </div>
     </PageSection>
   );
 }
