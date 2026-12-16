@@ -41,7 +41,7 @@ export function AboutSection() {
       <h3 className='mb-4 mt-12 text-label-lg text-text-strong-950'>
         Mes objectifs
       </h3>
-      <div className='grid gap-4 md:grid-cols-3'>
+      <div className='grid gap-4 md:grid-cols-2'>
         {objectives.map((objective) => (
           <ObjectiveCard key={objective.id} objective={objective} />
         ))}

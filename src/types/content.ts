@@ -76,6 +76,8 @@ export interface Objective {
   detail: string;
   status: ObjectiveStatus;
   statusLabel: string;
+  period?: string;
+  missions?: string[];
 }
 
 export interface Statistic {
