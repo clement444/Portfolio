@@ -281,7 +281,7 @@ export const badgeVariants = tv({
       variant: 'stroke',
       color: 'gray',
       class: {
-        root: 'text-faded-base',
+        root: 'text-text-sub-600',
       },
     },
     {
