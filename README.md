@@ -104,33 +104,57 @@ dig www.morere.fr +short
 
 ### 2. Preparation du VPS
 
-Installer Docker, le plugin Compose et nginx :
+Installer nginx, Docker et le plugin Compose :
 
 ```
 sudo apt update
 sudo apt install -y docker.io docker-compose-plugin nginx
-sudo systemctl enable --now docker
 ```
+
+Le site tourne avec Docker en mode rootless, sous un utilisateur normal (ici clement), et pas avec le Docker de root. Pour activer ce mode, suivre la documentation officielle de Docker sur le mode rootless, puis demarrer le service de cet utilisateur :
+
+```
+systemctl --user enable --now docker
+sudo loginctl enable-linger clement
+```
+
+Docker rootless a son propre socket, different de celui de root. Les commandes docker doivent donc etre lancees par cet utilisateur, ou avec ces variables depuis root :
+
+```
+sudo -u clement XDG_RUNTIME_DIR=/run/user/1000 DOCKER_HOST=unix:///run/user/1000/docker.sock docker ps
+```
+
+Remplacer 1000 par l'identifiant de l'utilisateur (commande id -u clement).
 
 ### 3. Recuperation du projet et des variables
 
+Le projet est dans /opt/portfolio. Le deploiement automatique y copie le code, mais pas le fichier .env, qui reste sur le serveur.
+
 ```
-git clone https://github.com/clement444/Portfolio.git
-cd Portfolio
+cd /opt/portfolio
 cp .env.example .env
 nano .env
 ```
 
-Remplir le fichier .env avec les vraies valeurs SMTP.
+Remplir le fichier .env avec les vraies valeurs SMTP. Pour une adresse OVH MX Plan :
+
+- SMTP_HOST : smtp.mail.ovh.net
+- SMTP_PORT : 465
+- SMTP_USER : l'adresse email complete (clement@morere.fr)
+- SMTP_PASS : le mot de passe de cette adresse
+- CONTACT_TO : l'adresse qui recoit les messages
 
 ### 4. Lancement du conteneur
 
 ```
+cd /opt/portfolio
 docker compose up -d --build
 ```
 
 Le conteneur ecoute sur 127.0.0.1:3000. Il n'est pas expose directement sur internet, c'est nginx qui fait le lien.
-Le conteneur tourne avec un utilisateur non root.
+Le conteneur tourne avec un utilisateur non root, en plus du mode rootless de Docker.
+
+Si le fichier .env change, il faut recreer le conteneur : un simple redemarrage ne relit pas les variables.
 
 Pour verifier :
 
@@ -138,7 +162,10 @@ Pour verifier :
 docker compose ps
 docker compose logs -f
 curl -I http://127.0.0.1:3000
+docker exec portfolio env | grep -E "^(SMTP_HOST|SMTP_PORT|SMTP_USER|CONTACT_TO)="
 ```
+
+La derniere commande n'affiche volontairement pas SMTP_PASS.
 
 ### 5. Configuration de nginx
 
@@ -193,8 +220,12 @@ sudo ufw enable
 
 ### 8. Mise a jour du site
 
+A chaque push sur la branche main, une action GitHub (.github/workflows/deploy.yml) copie le code dans /opt/portfolio puis reconstruit le conteneur. Une modification arrive donc en ligne apres la fusion d'une pull request.
+
+Pour une mise a jour a la main sur le serveur :
+
 ```
-cd Portfolio
+cd /opt/portfolio
 git pull
 docker compose up -d --build
 ```
