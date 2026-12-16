@@ -39,8 +39,9 @@ export interface TimelineEntry {
 
 export interface Certification {
   id: string;
-  period: string;
+  category: string;
   title: string;
+  period?: string;
 }
 
 export interface TechWatchItem {

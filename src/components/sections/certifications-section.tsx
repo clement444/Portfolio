@@ -10,7 +10,7 @@ export function CertificationsSection() {
       id='certifications'
       eyebrow='Certifications'
       title='Certifications et formations'
-      description='Diplômes obtenus avant mon entrée à Ynov Campus.'
+      description="Les certifications, les diplômes et les formations complémentaires que j'ai passés dans la sécurité, avant mon entrée à Ynov Campus."
     >
       <ul className='grid gap-4 md:grid-cols-3'>
         {certifications.map((certification) => (
@@ -23,12 +23,17 @@ export function CertificationsSection() {
                 <RiAwardLine className='size-5 text-text-strong-950' />
               </span>
               <Badge.Root variant='stroke' color='gray' size='medium'>
-                {certification.period}
+                {certification.category}
               </Badge.Root>
             </div>
             <p className='mt-5 text-label-md text-text-strong-950'>
               {certification.title}
             </p>
+            {certification.period ? (
+              <p className='mt-1 font-mono text-paragraph-xs text-text-sub-600'>
+                {certification.period}
+              </p>
+            ) : null}
           </li>
         ))}
       </ul>
