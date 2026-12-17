@@ -8,6 +8,8 @@ import type { ContactApiResponse } from '@/types/contact';
 
 const MAX_BODY_LENGTH = 10000;
 
+const SITE_ORIGIN = 'https://morere.fr';
+
 const SUCCESS_MESSAGE = 'Message envoyé. Merci, je vous répondrai bientôt.';
 
 const GENERIC_ERROR_MESSAGE =
@@ -20,7 +22,35 @@ function jsonResponse(
   return NextResponse.json({ message }, { status });
 }
 
+function isAllowedOrigin(request: Request): boolean {
+  const origin = request.headers.get('origin');
+
+  if (origin === null) {
+    return true;
+  }
+
+  if (process.env.NODE_ENV === 'development') {
+    return true;
+  }
+
+  return origin === SITE_ORIGIN || origin === new URL(request.url).origin;
+}
+
+function isJsonRequest(request: Request): boolean {
+  const contentType = request.headers.get('content-type') ?? '';
+
+  return contentType.toLowerCase().startsWith('application/json');
+}
+
 export async function POST(request: Request) {
+  if (!isAllowedOrigin(request)) {
+    return jsonResponse('Requête refusée.', 403);
+  }
+
+  if (!isJsonRequest(request)) {
+    return jsonResponse('Le format des données est invalide.', 415);
+  }
+
   const clientIp = readClientIp(request.headers);
 
   if (isRateLimited(clientIp)) {
