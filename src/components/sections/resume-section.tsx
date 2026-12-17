@@ -1,4 +1,4 @@
-import { RiDownloadLine } from '@remixicon/react';
+import { RiEyeLine } from '@remixicon/react';
 
 import * as Button from '@/components/ui/button';
 import { profile } from '@/content/profile';
@@ -23,9 +23,9 @@ export function ResumeSection() {
           </p>
         </div>
         <Button.Root asChild variant='neutral' mode='stroke' size='medium'>
-          <a href={profile.resumeUrl} download>
-            <Button.Icon as={RiDownloadLine} />
-            Télécharger le CV
+          <a href={profile.resumeUrl} target='_blank' rel='noreferrer noopener'>
+            <Button.Icon as={RiEyeLine} />
+            Voir le CV
           </a>
         </Button.Root>
       </div>
