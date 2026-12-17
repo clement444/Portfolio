@@ -1,4 +1,4 @@
-import { RiArrowRightLine, RiEyeLine, RiMapPinLine } from '@remixicon/react';
+import { RiArrowRightLine, RiMapPinLine } from '@remixicon/react';
 
 import { DotPattern } from '@/components/layout/dot-pattern';
 import * as Badge from '@/components/ui/badge';
@@ -46,9 +46,8 @@ export function HeroSection() {
             <Button.Root asChild variant='neutral' mode='stroke' size='medium'>
               <a href='#veille'>Voir ma veille</a>
             </Button.Root>
-            <Button.Root asChild variant='neutral' mode='ghost' size='medium'>
+            <Button.Root asChild variant='neutral' mode='stroke' size='medium'>
               <a href={profile.resumeUrl} target='_blank' rel='noreferrer noopener'>
-                <Button.Icon as={RiEyeLine} />
                 Voir mon CV
               </a>
             </Button.Root>
