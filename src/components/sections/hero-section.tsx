@@ -43,6 +43,9 @@ export function HeroSection() {
             <Button.Root asChild variant='neutral' mode='stroke' size='medium'>
               <a href='#projets'>Voir mes projets</a>
             </Button.Root>
+            <Button.Root asChild variant='neutral' mode='stroke' size='medium'>
+              <a href='#veille'>Voir ma veille</a>
+            </Button.Root>
             <Button.Root asChild variant='neutral' mode='ghost' size='medium'>
               <a href={profile.resumeUrl} download>
                 <Button.Icon as={RiDownloadLine} />
