@@ -2,6 +2,8 @@ import nodemailer from 'nodemailer';
 
 import { sanitizeHeaderValue, sanitizeTextBlock } from '@/lib/sanitize';
 
+const SMTP_TIMEOUT_IN_MILLISECONDS = 10000;
+
 interface SmtpConfiguration {
   host: string;
   port: number;
@@ -50,6 +52,9 @@ export async function sendContactMessage(
     host: configuration.host,
     port: configuration.port,
     secure: configuration.port === 465,
+    connectionTimeout: SMTP_TIMEOUT_IN_MILLISECONDS,
+    greetingTimeout: SMTP_TIMEOUT_IN_MILLISECONDS,
+    socketTimeout: SMTP_TIMEOUT_IN_MILLISECONDS,
     auth: {
       user: configuration.user,
       pass: configuration.password,
