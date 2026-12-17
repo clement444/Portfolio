@@ -5,6 +5,7 @@ interface RateLimitEntry {
 
 const WINDOW_IN_MILLISECONDS = 15 * 60 * 1000;
 const MAX_REQUESTS_PER_WINDOW = 3;
+const MAX_TRACKED_CLIENTS = 5000;
 
 const entriesByClient = new Map<string, RateLimitEntry>();
 
@@ -24,6 +25,10 @@ export function isRateLimited(clientKey: string): boolean {
   const entry = entriesByClient.get(clientKey);
 
   if (!entry) {
+    if (entriesByClient.size >= MAX_TRACKED_CLIENTS) {
+      return true;
+    }
+
     entriesByClient.set(clientKey, {
       requestCount: 1,
       expiresAt: now + WINDOW_IN_MILLISECONDS,

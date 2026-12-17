@@ -1,3 +1,5 @@
+import { headers } from 'next/headers';
+
 import { profile } from '@/content/profile';
 
 const personData = {
@@ -19,11 +21,16 @@ const personData = {
   sameAs: [profile.githubUrl, profile.linkedinUrl],
 };
 
-export function StructuredData() {
+export async function StructuredData() {
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
+
   return (
     <script
       type='application/ld+json'
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(personData) }}
+      nonce={nonce}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(personData).replace(/</g, '\\u003c'),
+      }}
     />
   );
 }
